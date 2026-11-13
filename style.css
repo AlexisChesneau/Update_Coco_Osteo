@@ -1,1122 +1,1527 @@
-/* Global */
+/* =========================================================
+   Coralie Roux – Ostéopathe animalier
+   Design : rose pastel, épuré, professionnel
+   ========================================================= */
+
 :root {
-  --main-color: #f5b3c7;
-  --secondary-color: #f0e8dd;
-  --text-color: #666666;
-  --text-h2-color: #244a4b;
-  --light-text-color: white;
-  --bg-color: #f1f1f1;
+  /* Couleurs */
+  --cream: #fffaf6;
+  --white: #ffffff;
+  --blush: #fbedee; /* rose très clair : sections alternées */
+  --blush-deep: #f6dfe2; /* pied de page */
+  --pink: #f4c2c2; /* rose pastel principal (décoratif) */
+  --pink-soft: #f8d7da;
+  --rose: #a8466a; /* vieux rose : accents, liens, boutons (5.6:1 sur blanc) */
+  --rose-dark: #8e3b5a; /* titres, survol (7.2:1 sur blanc) */
+  --ink: #3d3437; /* texte principal (12:1) */
+  --ink-soft: #6b5f62; /* texte secondaire (6:1) */
+  --line: rgba(168, 70, 106, 0.14);
+
+  /* Typographie */
+  --font-title: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    Arial, sans-serif;
+
+  /* Mise en page */
+  --container: 1180px;
+  --gutter: 16px;
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --shadow-sm: 0 2px 8px rgba(61, 52, 55, 0.06);
+  --shadow: 0 10px 30px -12px rgba(142, 59, 90, 0.22),
+    0 2px 8px rgba(61, 52, 55, 0.05);
+  --shadow-lg: 0 24px 50px -20px rgba(142, 59, 90, 0.35);
+  --topbar-h: 40px;
+  --nav-h: 72px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+    --nav-h: 84px;
+  }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
-}
-
-* {
-  font-family: Arial, sans-serif;
-  box-sizing: border-box;
-  font-family: "Roboto", sans-serif;
-  margin: 0;
-  padding: 0;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 h1,
 h2,
 h3,
-h4,
-h5 {
-  font-family: "Poppins", sans-serif;
-}
-
-h2 {
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  text-align: center;
-}
-
-main {
-  margin-top: 8.4rem;
-}
-
-section {
-  scroll-margin-top: clamp(8.4rem, 10vh, 10rem);
-}
-
-.vertical {
-  width: clamp(18.75rem, 80vw, 22rem);
-}
-
-.horizontal {
-  width: clamp(18.75rem, 80vw, 30rem);
-}
-
-/* Fin Global */
-
-/* Scroll Top */
-.scroll-top {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .scroll-top {
-    display: block;
-    bottom: 15%;
-    right: 0%;
-    width: 50px;
-    height: 50px;
-    background: var(--text-color);
-    color: #f1f1f1;
-    border-top-left-radius: 8px;
-    border-bottom-left-radius: 8px;
-    animation-name: appear;
-    animation-timeline: scroll(y);
-    text-align: center;
-    line-height: 50px;
-    font-size: 18px;
-  }
-
-  @keyframes appear {
-    0% {
-      opacity: 0;
-      display: none;
-      position: fixed;
-    }
-    100% {
-      opacity: 1;
-      display: block;
-      position: fixed;
-      z-index: 100;
-    }
-  }
-
-  .scroll-top:hover {
-    background-color: #888;
-  }
-}
-
-/* Fin Scroll Top */
-
-/* Header */
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-  background-color: white;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.top-header {
-  background-color: var(--main-color);
-  padding: 0.5rem;
-  text-align: center;
-}
-
-.contact-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  z-index: 1;
-}
-
-.contact-item i {
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  color: var(--light-text-color);
-}
-
-.contact-item a {
-  position: relative;
-  text-decoration: none;
-  color: var(--light-text-color);
-  font-size: clamp(0.8rem, 2vw, 1rem);
-  font-weight: bold;
-}
-
-.panel img {
-  max-width: 150px;
-  width: clamp(50px, 65px, 150px);
-  height: auto;
-}
-
-@media (min-width: 768px) {
-  .top-header {
-    display: flex;
-    justify-content: space-around;
-    height: 54px;
-  }
-
-  .contact-item i {
-    transition: transform 0.1s;
-  }
-
-  .contact-item:hover i {
-    animation: shake-horizontal 0.4s infinite;
-  }
-
-  @keyframes shake-horizontal {
-    0% {
-      transform: translateX(0);
-    }
-    25% {
-      transform: translateX(-2px);
-    }
-    50% {
-      transform: translateX(2px);
-    }
-    75% {
-      transform: translateX(-2px);
-    }
-    100% {
-      transform: translateX(0);
-    }
-  }
-}
-/* Fin Header */
-
-/* Burger Menu  */
-.slideout-menu {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 250px;
-  background: var(--main-color);
-  color: var(--light-text-color);
-  padding-top: 60px;
-  transform: translateX(100%);
-  transition: transform 0.3s ease;
-  z-index: 999;
-}
-
-.slideout-menu ul {
-  list-style: none;
-  padding: 0;
+h4 {
   margin: 0;
+  line-height: 1.2;
 }
 
-.slideout-menu ul li {
-  padding: 25px 15px;
-  text-align: center;
-  border-bottom: 1px solid white;
+p {
+  margin: 0 0 1em;
 }
 
-.slideout-menu ul li a {
-  color: var(--light-text-color);
-  text-decoration: none;
-  font-size: 18px;
-  display: block;
-}
-
-.slideout-menu ul li a:hover {
-  background: #fadadd;
-}
-
-.menu-button {
-  font-size: 24px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--main-color);
-}
-
-.panel {
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  padding: 0.5rem;
-  transition: transform 0.3s ease;
-}
-
-.slideout-open .slideout-menu {
-  transform: translateX(0);
-  border-left: 1px solid white;
-}
-
-.splide__pagination__page.is-active {
-  background: var(--main-color) !important;
-}
-
-@media (min-width: 768px) {
-  .menu-button {
-    display: none;
-  }
-
-  .slideout-menu {
-    transform: none !important;
-    width: auto;
-    background: none;
-    display: block;
-    height: 0px;
-    z-index: 0;
-  }
-
-  .slideout-menu ul {
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .slideout-menu ul li a {
-    color: var(--text-color);
-    padding: 26px 0;
-  }
-
-  .slideout-menu ul li {
-    padding: 0 15px;
-  }
-
-  .panel {
-    flex-direction: row;
-  }
-
-  .slideout-menu ul li a:hover {
-    background: none;
-    color: var(--main-color);
-  }
-
-  .slideout-menu ul li a.active {
-    background: none;
-    color: var(--main-color);
-  }
-}
-
-@media (min-width: 1280px) {
-  .slideout-menu ul {
-    padding-right: 4rem;
-  }
-
-  .panel {
-    padding: 0.5rem 4rem;
-  }
-}
-/* Fin Burger Menu  */
-
-/* Carousel */
-.splide__slide img {
-  width: 100%;
-  height: calc(100vh - 137px);
-  object-fit: cover;
-}
-
-.splide__track {
-  height: calc(100vh - 137px);
-  position: relative;
-}
-
-.carousel-text {
-  color: var(--light-text-color);
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  width: 100%;
-  padding: 0 1.5rem;
-}
-
-.carousel-text h2 {
-  font-size: 3rem;
-  margin-bottom: 2.5rem;
-  color: var(--light-text-color);
-}
-
-.carousel-text p {
-  font-size: 1em;
-  margin: 0.5rem;
-  line-height: 2;
-}
-
-.splide__track::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.2);
-  z-index: 1;
-}
-
-@media (min-width: 1280px) {
-  .carousel-text h2 {
-    font-size: 4rem;
-  }
-
-  .carousel-text p {
-    font-size: 1.33rem;
-  }
-
-  .splide__track,
-  .splide__slide img {
-    height: calc(100vh - 139px);
-  }
-}
-
-@media (min-width: 1920px) {
-  .carousel-text h2 {
-    font-size: 5rem;
-  }
-
-  .carousel-text p {
-    font-size: 1.66rem;
-  }
-}
-/* Fin Carousel  */
-
-/* Section Définition ostéopathie animale */
-.definition-osteopathie {
-  padding: 3rem 1rem;
-}
-
-.definition-osteopathie-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.definition-osteopathie H2 {
-  color: var(--text-h2-color);
-}
-
-.definition-osteopathie p {
-  text-align: center;
-  line-height: 1.6;
-  color: var(--text-color);
-  padding-top: 1.75rem;
-}
-
-.definition-osteopathie img {
-  margin-top: 3rem;
-  border-radius: 8px;
-  box-shadow: 10px -10px 0px var(--main-color);
-}
-
-@media (min-width: 1280px) {
-  .definition-osteopathie-container {
-    flex-direction: row;
-    justify-content: center;
-  }
-
-  .definition-osteopathie-container p {
-    width: 24rem;
-    text-align: left;
-    margin-right: 170px;
-    padding-top: 0;
-    line-height: 1.9;
-  }
-
-  /* Animation sur l’image */
-  .definition-osteopathie-container {
-    flex: 1 1 40%;
-    opacity: 0;
-    animation-name: slideInRight;
-    animation-duration: 1s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease;
-    animation-timeline: view();
-    animation-range: entry 0% cover 40%;
-  }
-
-  @keyframes slideInRight {
-    from {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-}
-/* Fin Animation sur l’image */
-/* Fin Section Définition ostéopathie animale */
-
-/* Section A propos */
-.a-propos {
-  padding: 3rem 1rem;
-  background-color: var(--secondary-color);
-}
-
-.a-propos-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.a-propos h2 {
-  color: var(--text-h2-color);
-}
-
-.a-propos img {
-  margin: 3rem 0;
-  border-radius: 8px;
-  box-shadow: -10px -10px 0px var(--main-color);
-}
-
-.a-propos p {
-  text-align: center;
-  line-height: 1.6;
-  padding-bottom: 1rem;
-  color: var(--text-color);
-}
-
-@media (min-width: 1280px) {
-  .a-propos-container {
-    flex-direction: row;
-    justify-content: center;
-  }
-
-  .a-propos-container p {
-    width: 24rem;
-    text-align: left;
-    margin-left: 170px;
-    padding-top: 0;
-    padding-bottom: 50px;
-    line-height: 1.9;
-  }
-
-  .a-propos-container {
-    flex: 1 1 40%;
-    opacity: 0;
-    animation-name: slideInLeft;
-    animation-duration: 1s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease;
-    animation-timeline: view();
-    animation-range: entry 0% cover 40%;
-  }
-
-  @keyframes slideInLeft {
-    from {
-      transform: translateX(-100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-}
-
-/* Fin Section A propos */
-
-/* Section Pourquoi faire appel osteopathe pour animaux */
-.pourquoi-osteopathe {
-  padding: 3rem 1rem;
-  background-color: var(--main-color);
-}
-
-.pourquoi-osteopathe h2 {
-  color: var(--light-text-color);
-  text-align: center;
-}
-
-.pourquoi-osteopathe img {
-  border-radius: 8px;
-}
-
-.pourquoi-osteopathe .animal {
-  background-color: var(--light-text-color);
-  border-radius: 8px;
-  padding: 1.25rem;
-  margin: 3rem 0;
-  line-height: 1.3;
-}
-
-.animal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.animal h3 {
-  align-self: flex-start;
-}
-
-.animal:nth-child(even) img {
-  box-shadow: 10px -10px 0px var(--main-color);
-}
-
-.animal:nth-child(odd) img {
-  box-shadow: -10px -10px 0px var(--main-color);
-}
-
-.pourquoi-osteopathe h3 {
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
-  color: var(--text-color);
-}
-
-.pourquoi-osteopathe ul {
-  padding-left: 1.2rem;
-  margin-bottom: 1.5rem;
-}
-
-.pourquoi-osteopathe li {
-  margin-bottom: 0.5rem;
-  color: var(--text-color);
-}
-
-.pourquoi-osteopathe p {
-  color: var(--light-text-color);
-  line-height: 1.6;
-  text-align: center;
-  padding: 1.75rem;
-}
-
-@media (min-width: 1024px) {
-  .animal {
-    flex-direction: row;
-    justify-content: flex-end;
-  }
-
-  .animal-content {
-    padding: 0 2rem;
-  }
-
-  .animal:nth-child(even) {
-    flex-direction: row;
-    margin-left: 3rem;
-    border-radius: 10px 0 0 10px;
-  }
-
-  .animal:nth-child(odd) {
-    flex-direction: row-reverse;
-    margin-right: 3rem;
-    border-radius: 0 10px 10px 0;
-  }
-
-  .pourquoi-osteopathe {
-    padding: 3rem 0;
-    background-color: var(--main-color);
-  }
-}
-
-@media (min-width: 1280px) {
-  .pourquoi-osteopathe .animal {
-    padding: 1.5rem 2rem;
-  }
-
-  .pourquoi-osteopathe .animal:nth-child(even) .animal-content {
-    padding: 0 50px 0 0;
-  }
-
-  .pourquoi-osteopathe .animal:nth-child(odd) .animal-content {
-    padding: 0 0 0 50px;
-  }
-
-  .animal:nth-child(even) {
-    margin-left: 10rem;
-  }
-
-  .animal:nth-child(odd) {
-    margin-right: 10rem;
-  }
-
-  .osteopathie-preventive-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .osteopathie-preventive-container p {
-    width: 70%;
-  }
-}
-
-@media (min-width: 1440px) {
-  .animal:nth-child(even) {
-    margin-left: calc(10vw + 5rem);
-  }
-
-  .animal:nth-child(odd) {
-    margin-right: calc(10vw + 5rem);
-  }
-}
-
-@media (min-width: 1700px) {
-  .animal:nth-child(even) {
-    margin-left: calc(15vw + 7rem);
-  }
-
-  .animal:nth-child(odd) {
-    margin-right: calc(15vw + 7rem);
-  }
-}
-
-@media (min-width: 1920px) {
-  .animal:nth-child(even) {
-    margin-left: calc(20vw + 10rem);
-  }
-
-  .animal:nth-child(odd) {
-    margin-right: calc(20vw + 10rem);
-  }
-}
-
-@media (min-width: 2100px) {
-  .animal:nth-child(even) {
-    margin-left: calc(25vw + 12rem);
-  }
-
-  .animal:nth-child(odd) {
-    margin-right: calc(25vw + 12rem);
-  }
-}
-
-@media (min-width: 2440px) {
-  .animal:nth-child(even) {
-    margin-left: calc(30vw + 15rem);
-  }
-
-  .animal:nth-child(odd) {
-    margin-right: calc(30vw + 15rem);
-  }
-}
-/* Animation */
-@media (min-width: 1280px) {
-  .animal {
-    opacity: 0;
-    animation-duration: 1s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease;
-    animation-timeline: view();
-    animation-range: entry 0% cover 40%;
-  }
-
-  .animal:nth-child(odd) {
-    animation-name: slideInLeft;
-  }
-
-  .animal:nth-child(even) {
-    animation-name: slideInRight;
-  }
-
-  @keyframes slideInLeft {
-    from {
-      transform: translateX(-100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes slideInRight {
-    from {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-}
-/* Fin Animation */
-/* Fin Section Pourquoi faire appel osteopathe pour animaux */
-
-/* Section Services */
-.services {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3rem 1rem;
-  color: var(--text-color);
-  background-color: var(--secondary-color);
-}
-
-.services p {
-  margin: 2rem 0;
-  text-align: center;
-  line-height: 1.6;
-}
-
-.services img:nth-child(even) {
-  box-shadow: 10px -10px 0px var(--main-color);
-}
-
-.services img:nth-child(odd) {
-  box-shadow: -10px -10px 0px var(--main-color);
-}
-
-.services img {
-  width: clamp(16.5rem, 50vw, 18rem);
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  border-radius: 8px;
-}
-
-.tarif-container {
-  display: flex;
-  flex-direction: column;
-}
-
-@media (min-width: 1280px) {
-  .services-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .services-container p {
-    width: 70%;
-  }
-
-  .tarif-container {
-    display: grid;
-    align-items: center;
-    justify-items: center;
-    padding: 1rem 0;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 0px 0px;
-    grid-template-areas:
-      "tarif tarif-association forfait"
-      "tarif tarif-jeune forfait";
-  }
-
-  .tarif {
-    grid-area: tarif;
-  }
-  .tarif-jeune {
-    grid-area: tarif-jeune;
-  }
-  .forfait {
-    grid-area: forfait;
-  }
-  .tarif-association {
-    grid-area: tarif-association;
-  }
-
-  .services img {
-    margin: 15px 20px 15px 20px;
-  }
-
-  .tarif-jeune,
-  .tarif-association {
-    height: 240px;
-    width: 240px !important;
-  }
-
-  /* Animation */
-  .tarif {
-    grid-area: tarif;
-    opacity: 0;
-    animation-name: slideInLeft;
-    animation-duration: 1s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease;
-    animation-timeline: view();
-    animation-range: entry 0% cover 40%;
-  }
-
-  .forfait {
-    grid-area: forfait;
-    opacity: 0;
-    animation-name: slideInRight;
-    animation-duration: 1s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease;
-    animation-timeline: view();
-    animation-range: entry 0% cover 40%;
-  }
-
-  @keyframes slideInLeft {
-    from {
-      transform: translateX(-100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes slideInRight {
-    from {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-}
-/* Fin Animation */
-/* Fin Section Services */
-
-/* Section Frais de déplacement */
-.deplacement {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3rem 1rem;
-  color: var(--text-color);
-}
-
-.deplacement img {
-  width: clamp(16.75rem, 80vw, 31.25rem);
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.deplacement p {
-  text-align: center;
-  line-height: 1.6;
-  margin: 2.5rem;
-}
-
-.deplacement li {
-  line-height: 1.6;
-}
-
-@media (min-width: 1280px) {
-  .deplacement p {
-    margin: 2rem;
-  }
-}
-/* Fin Section Frais de déplacement */
-
-/* Section Contact */
-.contact {
-  padding: 3rem 1rem;
-  color: var(--light-text-color);
-  background-color: var(--main-color);
-}
-
-.contact h2 {
-  margin-bottom: 2.5rem;
-}
-
-.contact p {
-  text-align: center;
-  line-height: 1.6;
-}
-
-.numero {
-  margin: 1.2rem;
-}
-
-.email {
-  margin: 2.5rem;
-}
-
-.numero,
-.email {
-  font-size: 1.2rem;
-  font-weight: bold;
-}
-
-.icons-container {
-  width: 100%;
-  display: flex;
-  gap: 150px;
-  justify-content: center;
-}
-
-.icons-container img {
-  height: 40px;
-}
-
-.contact-container .numero,
-.contact-container .email {
-  transition: transform 0.5s ease;
-}
-
-.contact-container .numero:hover,
-.contact-container .email:hover {
-  transform: scale(1.1);
-}
-
-.icons-container img {
-  transition: transform 0.5s ease;
-}
-
-.icons-container img:hover {
-  transform: scale(1.1);
-}
-
-@media (min-width: 1280px) {
-  .contact-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-}
-/* Fin Section Contact */
-
-/* Section Témoignages */
-.temoignages {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3rem 0;
-  color: var(--text-color);
-  background-color: var(--secondary-color);
-}
-
-.temoignages h2 {
-  margin-bottom: 2.5rem;
-}
-
-.temoignages p {
-  text-align: center;
-  line-height: 1.6;
-  margin: 0 1rem 3rem;
-}
-
-/* Carousel Mobile */
-.swiper__container {
-  width: 100%;
-  padding: 40px 0;
-}
-
-.swiper-3d {
-  perspective: 800px !important;
-}
-
-.swiper-slide {
-  background: var(--secondary-color);
-  border-radius: 12px;
-  width: 80%;
-  max-width: 300px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
-.swiper-slide img {
-  width: 100%;
-  display: block;
-}
-
-@media (min-width: 1280px) {
-  .swiper-3d {
-    perspective: 1200px !important;
-  }
-}
-
-@media (min-width: 1920px) {
-  .swiper-3d {
-    perspective: 1600px !important;
-  }
-}
-/* Fin Carousel Mobile */
-/* Fin Section Témoignages */
-
-/* Footer */
-footer {
-  color: var(--text-color);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3rem 1rem;
-  gap: 25px;
-}
-
-footer img {
-  height: clamp(30px, 5vw, 40px);
-  width: auto;
-}
-
-.signatures-container {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3rem;
-}
-
-.signatures-container p {
-  font-size: clamp(14px, 1.5vw, 18px);
-  margin-bottom: 0.8rem;
-}
-
-footer p {
-  text-align: center;
-}
-
-.signatures-designer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.signatures-container button:hover {
-  cursor: pointer;
+p:last-child {
+  margin-bottom: 0;
 }
 
 a {
+  color: var(--rose);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+a:hover {
+  color: var(--rose-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Header (sticky) ---------- */
+
+.site-header {
+  position: sticky;
+  top: calc(-1 * var(--topbar-h));
+  z-index: 100;
+}
+
+.top-header {
+  height: var(--topbar-h);
+  background: var(--rose-dark);
+  color: var(--white);
+  font-size: 0.85rem;
+}
+
+.top-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 28px;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-item .icon {
+  width: 15px;
+  height: 15px;
+  fill: var(--pink);
+  flex-shrink: 0;
+}
+
+.top-header a {
+  color: var(--white);
   text-decoration: none;
-  color: inherit;
+  letter-spacing: 0.02em;
 }
 
-footer img {
-  transition: transform 0.5s ease;
+.top-header a:hover {
+  color: var(--pink-soft);
+  text-decoration: underline;
 }
 
-footer img:hover {
-  transform: scale(1.1);
+.top-header a:focus-visible {
+  outline-color: var(--white);
 }
 
-footer a {
-  transition: transform 0.5s ease;
+@media (min-width: 768px) {
+  .top-header__inner {
+    justify-content: flex-end;
+  }
 }
 
-footer a:hover {
-  transform: scale(1.1);
+@media (max-width: 419px) {
+  :root {
+    --topbar-h: 58px;
+  }
+
+  .top-header__inner {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .top-header {
+    font-size: 0.82rem;
+  }
+}
+
+.navbar {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Le flou est porté par un pseudo-élément : un backdrop-filter sur le parent
+   casserait le positionnement fixe du menu mobile. */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 250, 246, 0.9);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+}
+
+.navbar__inner {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo-link {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.logo-link img {
+  width: calc(var(--nav-h) - 10px);
+  height: calc(var(--nav-h) - 10px);
+  transition: transform 0.4s var(--ease);
+}
+
+.logo-link:hover img {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+/* Navigation : desktop */
+.nav-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-menu a {
+  position: relative;
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.nav-menu a:hover {
+  color: var(--rose-dark);
+  background: var(--blush);
+}
+
+.nav-menu a.active {
+  color: var(--rose-dark);
+  background: var(--blush);
+}
+
+.nav-menu a.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
+/* Bouton burger */
+.menu-button {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.menu-button__bar {
+  position: absolute;
+  left: 13px;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rose-dark);
+  transition: transform 0.3s var(--ease), opacity 0.2s ease, top 0.3s var(--ease);
+}
+
+.menu-button__bar:nth-child(1) {
+  top: 16px;
+}
+.menu-button__bar:nth-child(2) {
+  top: 22px;
+}
+.menu-button__bar:nth-child(3) {
+  top: 28px;
+}
+
+.menu-button[aria-expanded="true"] .menu-button__bar:nth-child(1) {
+  top: 22px;
+  transform: rotate(45deg);
+}
+.menu-button[aria-expanded="true"] .menu-button__bar:nth-child(2) {
+  opacity: 0;
+}
+.menu-button[aria-expanded="true"] .menu-button__bar:nth-child(3) {
+  top: 22px;
+  transform: rotate(-45deg);
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(61, 52, 55, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+/* Navigation : mobile (tiroir latéral) */
+@media (max-width: 767px) {
+  .menu-button {
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    width: min(82vw, 320px);
+    height: 100vh;
+    height: 100dvh;
+    padding: calc(var(--nav-h) + 24px) 20px 32px;
+    background: var(--cream);
+    box-shadow: -20px 0 40px -20px rgba(61, 52, 55, 0.35);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.35s var(--ease), visibility 0s linear 0.35s;
+    overflow-y: auto;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .nav-menu a {
+    padding: 14px 20px;
+    font-size: 1.1rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-menu a.active::after {
+    left: 8px;
+    top: 50%;
+    bottom: auto;
+    margin: -2.5px 0 0;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  body.menu-open .nav-menu {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.35s var(--ease), visibility 0s;
+  }
+
+  body.menu-open .menu-overlay {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+  }
+}
+
+/* ---------- Carrousel / accueil ---------- */
+
+.hero {
+  position: relative;
+  background: var(--ink);
+}
+
+.hero .splide__slide {
+  height: clamp(440px, 78vh, 780px);
+}
+
+.hero .splide__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hero .splide__track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+      to top,
+      rgba(42, 24, 32, 0.82) 0%,
+      rgba(42, 24, 32, 0.5) 38%,
+      rgba(42, 24, 32, 0.08) 72%,
+      rgba(42, 24, 32, 0) 100%
+    ),
+    linear-gradient(to right, rgba(42, 24, 32, 0.35), rgba(42, 24, 32, 0) 60%);
+}
+
+.carousel-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding-bottom: clamp(64px, 9vh, 96px);
+  color: var(--white);
+  pointer-events: none;
+}
+
+.carousel-text .container > * {
+  max-width: 640px;
+}
+
+.carousel-text h2 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  color: var(--white);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+
+.carousel-text h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 18px 0 18px;
+  border-radius: 3px;
+  background: var(--pink);
+}
+
+.carousel-text p {
+  margin: 0 0 14px;
+  font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.55;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-text .hero-location {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: none;
+}
+
+/* Apparition du texte d'accueil */
+.js .anim-title {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.js .anim-title.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Flèches et points Splide */
+.hero .splide__arrow {
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 250, 246, 0.85);
+  opacity: 1;
+  box-shadow: var(--shadow);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero .splide__arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--rose-dark);
+}
+
+.hero .splide__arrow:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--white);
+}
+
+.hero .splide__arrow--prev {
+  left: 24px;
+}
+
+.hero .splide__arrow--next {
+  right: 24px;
+}
+
+.hero .splide__arrow:focus-visible,
+.hero .splide__pagination__page:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.hero .splide__pagination {
+  z-index: 3;
+  bottom: 24px;
+  gap: 4px;
+}
+
+.hero .splide__pagination__page {
+  width: 10px;
+  height: 10px;
+  margin: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 1;
+  transition: width 0.35s var(--ease), background-color 0.35s ease;
+}
+
+.hero .splide__pagination__page.is-active {
+  width: 30px;
+  background: var(--pink);
+  transform: none;
+}
+
+@media (max-width: 767px) {
+  .hero .splide__slide {
+    height: clamp(460px, 76svh, 640px);
+  }
+
+  .hero .splide__arrow {
+    display: none;
+  }
+
+  .hero .splide__track::after {
+    background: linear-gradient(
+      to top,
+      rgba(42, 24, 32, 0.88) 0%,
+      rgba(42, 24, 32, 0.6) 45%,
+      rgba(42, 24, 32, 0.1) 80%,
+      rgba(42, 24, 32, 0) 100%
+    );
+  }
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding-block: clamp(64px, 8vw, 112px);
+  scroll-margin-top: calc(var(--nav-h) - 1px);
+}
+
+.section--cream {
+  background: var(--cream);
+}
+
+.section--blush {
+  background: var(--blush);
+}
+
+.section-title {
+  margin-bottom: clamp(32px, 4vw, 56px);
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.1rem);
+  line-height: 1.12;
+  color: var(--rose-dark);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--rose));
+}
+
+.section-intro {
+  max-width: 680px;
+  margin: calc(-1 * clamp(12px, 2vw, 24px)) auto clamp(32px, 4vw, 48px);
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.card-heading {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.45em;
+  line-height: 1.25;
+  color: var(--rose-dark);
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.18rem);
+  line-height: 1.85;
+}
+
+/* ---------- Définition ---------- */
+
+.definition-osteopathie-container {
+  display: grid;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.image-wrapper {
+  position: relative;
+  max-width: 520px;
+  margin-inline: auto;
+  width: calc(100% - 18px);
+}
+
+.image-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--pink-soft);
+}
+
+.image-wrapper img {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 900px) {
+  .definition-osteopathie-container {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+/* ---------- À propos ---------- */
+
+.a-propos-container {
+  display: grid;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.a-propos-photo {
+  position: relative;
+  max-width: 340px;
+  width: calc(100% - 18px);
+  margin-inline: auto;
+}
+
+.a-propos-photo::before {
+  content: "";
+  position: absolute;
+  inset: -18px 18px 18px -18px;
+  border: 2px solid var(--pink);
+  border-radius: 200px 200px var(--radius-lg) var(--radius-lg);
+}
+
+.a-propos-photo img {
+  position: relative;
+  width: 100%;
+  border-radius: 200px 200px var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.a-propos-text {
+  padding: clamp(28px, 4vw, 48px);
+  font-size: 1.05rem;
+}
+
+.a-propos-text .card-heading {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.a-propos-registre {
+  margin-top: 1.5em;
+  padding: 14px 18px;
+  border-left: 3px solid var(--rose);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--blush);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .a-propos-container {
+    grid-template-columns: 340px 1fr;
+  }
+}
+
+/* ---------- Pourquoi ? (cartes animaux) ---------- */
+
+.animals-container {
+  display: grid;
+  gap: clamp(24px, 3vw, 36px);
+}
+
+.animal {
+  display: grid;
+  min-width: 0;
+  gap: 24px;
+  align-items: center;
+  padding: clamp(24px, 3.5vw, 44px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.35s var(--ease);
+}
+
+.animal:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.animal h3 {
+  margin-bottom: 18px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: var(--rose);
+}
+
+.animal ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  column-gap: 36px;
+}
+
+.animal li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 10px;
+  line-height: 1.55;
+  break-inside: avoid;
+}
+
+.animal li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 0 3px var(--blush);
+}
+
+.animal img {
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Photos horizontales : pleine largeur de la carte sur mobile */
+.animal--landscape img {
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .animal {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 40px;
+  }
+
+  .animal:nth-child(even) {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .animal:nth-child(even) img {
+    order: -1;
+  }
+
+  .animal img {
+    max-width: none;
+  }
+
+  /* Photos horizontales : colonne image plus large */
+  .animal--landscape {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+
+  .animal--landscape:nth-child(even) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+
+  .animal--landscape img {
+    max-width: 480px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .animal ul {
+    columns: 2;
+  }
+}
+
+/* Ostéopathie préventive */
+.osteopathie-preventive-container {
+  position: relative;
+  margin-top: clamp(48px, 6vw, 80px);
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--pink-soft) 0%, var(--blush) 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.osteopathie-preventive-container::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 2px solid rgba(168, 70, 106, 0.15);
+}
+
+.osteopathie-preventive-container h2 {
+  position: relative;
+  margin-bottom: 18px;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
+  color: var(--rose-dark);
+  text-wrap: balance;
+}
+
+.osteopathie-preventive-container p {
+  position: relative;
+  max-width: 760px;
+  margin-inline: auto;
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+/* ---------- Services & tarifs ---------- */
+
+.services-container {
+  max-width: 780px;
+  margin: 0 auto clamp(40px, 5vw, 64px);
+  text-align: center;
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.tarif-container {
+  display: grid;
+  gap: clamp(16px, 2.5vw, 28px);
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.tarif-card {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+  transition: translate 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.tarif-card img {
+  width: 100%;
+}
+
+.tarif-card:hover {
+  translate: 0 -4px;
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 640px) {
+  .tarif-container {
+    max-width: none;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "tarif forfait"
+      "jeune association";
+    align-items: start;
+  }
 }
 
 @media (min-width: 1024px) {
-  .signatures-container {
-    gap: 6rem;
+  .tarif-container {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "tarif jeune forfait"
+      "tarif association forfait";
   }
-}
-@media (min-width: 1280px) {
-  .signatures-container {
-    gap: 16rem;
-  }
-}
-/* Fin Footer */
 
-/* Copyright */
-.copyright {
-  background-color: var(--main-color);
-  color: var(--text-color);
+  .tarif-card--tarif,
+  .tarif-card--forfait {
+    align-self: start;
+  }
+}
+
+.tarif-card--tarif {
+  grid-area: tarif;
+}
+.tarif-card--jeune {
+  grid-area: jeune;
+}
+.tarif-card--forfait {
+  grid-area: forfait;
+}
+.tarif-card--association {
+  grid-area: association;
+}
+
+@media (max-width: 639px) {
+  .tarif-card {
+    grid-area: auto;
+  }
+}
+
+.services-note {
+  display: table;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  padding: 14px 26px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
   text-align: center;
-  padding: 2rem 0;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.anim-title {
+@media (max-width: 639px) {
+  .services-note {
+    border-radius: var(--radius);
+  }
+}
+
+/* ---------- Frais de déplacement ---------- */
+
+.deplacement-grid {
+  display: grid;
+  gap: clamp(24px, 3vw, 36px);
+  align-items: start;
+}
+
+.deplacement-card {
+  padding: clamp(24px, 3.5vw, 40px);
+}
+
+.deplacement-card .card-heading {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 1.35em;
+}
+
+.deplacement-card img {
+  width: 100%;
+  margin: 24px 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.deplacement-card img:last-child {
+  margin-bottom: 0;
+}
+
+.tarifs-km {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tarifs-km li {
+  padding: 8px 16px;
+  border: 1px solid rgba(168, 70, 106, 0.22);
+  border-radius: 999px;
+  background: var(--blush);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--rose-dark);
+}
+
+@media (min-width: 900px) {
+  .deplacement-grid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+/* ---------- Contact ---------- */
+
+.contact-card {
+  position: relative;
+  max-width: 820px;
+  margin-inline: auto;
+  padding: clamp(36px, 6vw, 72px) clamp(24px, 6vw, 72px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  overflow: hidden;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--pink), var(--rose), var(--pink));
+}
+
+.contact-container > p {
+  max-width: 620px;
+  margin-inline: auto;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.contact-container .section-title {
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 28px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+
+.btn p {
+  margin: 0;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--rose);
+  color: var(--white);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 24px -12px rgba(168, 70, 106, 0.7);
+}
+
+.btn--primary:hover {
+  background: var(--rose-dark);
+  color: var(--white);
+}
+
+.btn--outline {
+  margin-bottom: 0;
+  border: 2px solid var(--rose);
+  color: var(--rose-dark);
+  font-size: 1.02rem;
+  word-break: break-word;
+}
+
+.btn--outline:hover {
+  background: var(--rose);
+  color: var(--white);
+}
+
+.icons-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 10px 20px -10px rgba(168, 70, 106, 0.8);
+  transition: background-color 0.25s ease, transform 0.25s var(--ease);
+}
+
+.social-link img {
+  width: auto;
+  height: 24px;
+}
+
+.social-link:hover {
+  background: var(--rose-dark);
+  transform: translateY(-3px);
+}
+
+/* ---------- Témoignages ---------- */
+
+.temoignages .swiper {
+  overflow: visible;
+  padding: 8px 0 12px;
+}
+
+.temoignages {
+  overflow: hidden;
+}
+
+.swiper-slide {
+  height: auto;
+  transition: opacity 0.4s ease;
+}
+
+.avis-card {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+  transition: translate 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.avis-card img {
+  width: 100%;
+}
+
+.avis-card:hover {
+  translate: 0 -4px;
+  box-shadow: var(--shadow-lg);
+}
+
+.swiper-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.swiper-controls .swiper-button-prev,
+.swiper-controls .swiper-button-next {
+  position: static;
+  margin: 0;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--rose-dark);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.swiper-controls .swiper-button-prev::after,
+.swiper-controls .swiper-button-next::after {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.swiper-controls .swiper-button-prev:hover,
+.swiper-controls .swiper-button-next:hover {
+  background: var(--rose);
+  color: var(--white);
+}
+
+.swiper-controls .swiper-button-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.swiper-controls .swiper-pagination {
+  position: static;
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.swiper-controls .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: var(--pink);
+  opacity: 1;
+  transition: width 0.35s var(--ease), background-color 0.35s ease;
+}
+
+.swiper-controls .swiper-pagination-bullet-active {
+  width: 28px;
+  border-radius: 999px;
+  background: var(--rose);
+}
+
+/* ---------- Pied de page ---------- */
+
+.site-footer {
+  padding-block: 56px 40px;
+  background: var(--blush-deep);
+  color: var(--ink);
+}
+
+.footer-inner {
+  display: grid;
+  gap: 36px;
+  justify-items: center;
+  text-align: center;
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+}
+
+.footer-contact a {
+  color: var(--rose-dark);
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+
+.footer-contact h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.signatures-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.signatures-container > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  padding: 18px 28px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.signatures-container p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.signatures-container a {
+  display: block;
+  border-radius: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.signatures-container a:hover {
+  opacity: 0.7;
+}
+
+.signatures-container img {
+  width: auto;
+  height: 44px;
+}
+
+@media (min-width: 900px) {
+  .footer-inner {
+    grid-template-columns: 1fr auto;
+    justify-items: stretch;
+    align-items: center;
+    text-align: left;
+  }
+
+  .footer-contact {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+}
+
+.copyright {
+  margin: 0;
+  padding: 16px var(--gutter);
+  background: var(--blush-deep);
+  border-top: 1px solid rgba(142, 59, 90, 0.15);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Bouton retour en haut ---------- */
+
+.scroll-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--white);
+  font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", "Apple Symbols",
+    var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -10px rgba(142, 59, 90, 0.8);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease),
+    background-color 0.2s ease, visibility 0s;
+}
+
+.scroll-top:hover {
+  background: var(--rose-dark);
+  color: var(--white);
+}
+
+.js .scroll-top:not(.is-visible) {
   opacity: 0;
-  transition: opacity 1s ease-in-out;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease),
+    visibility 0s linear 0.3s;
 }
-/* Fin Copyright */
 
-@media (min-width: 1280px) {
-  .definition-osteopathie,
-  .deplacement,
-  .contact,
-  .temoignages {
-    padding: 3rem 1rem 4rem 1rem;
+/* ---------- Visionneuse d'images ---------- */
+
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 94vw;
+  max-height: 94vh;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgba(42, 24, 32, 0.82);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox img {
+  max-width: 94vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--rose-dark);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.lightbox__close:hover {
+  background: var(--blush);
+}
+
+@media (max-width: 639px) {
+  .lightbox__close {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+/* ---------- Apparition au scroll ---------- */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s var(--ease) var(--reveal-delay, 0s),
+    transform 0.8s var(--ease) var(--reveal-delay, 0s),
+    translate 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Section « Pourquoi ? » : les cartes glissent depuis le côté de leur photo,
+   la photo s'agrandit légèrement et les lignes apparaissent l'une après l'autre */
+.pourquoi-osteopathe {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.js .animal.reveal {
+  transform: translateX(56px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+@media (min-width: 900px) {
+  .js .animal.reveal:nth-child(even) {
+    transform: translateX(-56px);
+  }
+}
+
+.js .animal.reveal.is-visible {
+  transform: none;
+}
+
+.js .animal.reveal img {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.9s var(--ease) 0.2s, transform 1.1s var(--ease) 0.2s;
+}
+
+.js .animal.reveal.is-visible img {
+  opacity: 1;
+  transform: none;
+}
+
+.js .animal.reveal h3,
+.js .animal.reveal li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s var(--ease);
+}
+
+.js .animal.reveal h3 {
+  transition-delay: 0.25s;
+}
+
+.js .animal.reveal li {
+  transition-delay: calc(0.35s + var(--i, 0) * 0.045s);
+}
+
+.js .animal.reveal.is-visible h3,
+.js .animal.reveal.is-visible li {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Mouvements réduits ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .a-propos,
-  .services,
-  footer {
-    padding: 3rem 1rem 3rem 1rem;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 
-  .pourquoi-osteopathe {
-    padding: 3rem 0;
+  .js .reveal,
+  .js .anim-title {
+    opacity: 1;
+    transform: none;
   }
 }

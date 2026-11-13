@@ -1,26 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFAF6" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <link rel="icon" href="image/logo.png" type="image/png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%AE%9D&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@splidejs/splide@3.6.4/dist/css/splide.min.css"
     />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="style.css" />
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-NZSSEV4QMC"
@@ -33,20 +39,16 @@
       gtag("js", new Date());
       gtag("config", "G-NZSSEV4QMC");
     </script>
-    <script src="js/main.js"></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/@splidejs/splide@3.6.4/dist/js/splide.min.js"
     ></script>
     <script
       defer
-      src="https://cdnjs.cloudflare.com/ajax/libs/slideout/1.0.1/slideout.min.js"
+      src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"
     ></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
-    ></script>
-    <script src="js/animations.js"></script>
+    <script defer src="js/animations.js"></script>
+    <script defer src="js/main.js"></script>
     <script defer src="js/menu-burger.js"></script>
     <script defer src="js/carousel.js"></script>
     <script defer src="js/fetch.js"></script>
@@ -56,283 +58,430 @@
   </head>
 
   <body>
-    <header>
+    <header class="site-header">
       <div class="top-header">
-        <div class="contact-item">
-          <i class="fas fa-phone"></i>
-          <a href="tel:+33613915672">06 13 91 56 72</a>
-        </div>
-        <div class="contact-item">
-          <i class="fas fa-envelope"></i>
-          <a href="mailto:coralieroux.osteo@orange.fr"
-            >coralieroux.osteo@orange.fr</a
-          >
+        <div class="container top-header__inner">
+          <div class="contact-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"
+              />
+            </svg>
+            <a href="tel:+33613915672">06 13 91 56 72</a>
+          </div>
+          <div class="contact-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"
+              />
+            </svg>
+            <a href="mailto:coralieroux.osteo@orange.fr"
+              >coralieroux.osteo@orange.fr</a
+            >
+          </div>
         </div>
       </div>
-      <nav id="menu" class="slideout-menu">
-        <ul>
-          <li><a href="#a-propos">À propos de moi</a></li>
-          <li><a href="#pourquoi-osteopathe">Pourquoi ?</a></li>
-          <li><a href="#services">Mes Services</a></li>
-          <li><a href="#contact">Contactez-moi </a></li>
-        </ul>
-      </nav>
-      <div id="panel" class="panel">
-        <button class="menu-button" id="menu-button">
-          <i class="fas fa-bars"></i>
-        </button>
-        <a href="#">
-          <img src="image/logo.png" alt="logo" />
-        </a>
+      <div class="navbar">
+        <div class="container navbar__inner">
+          <a href="#" class="logo-link">
+            <img src="image/logo.png" alt="logo" width="500" height="500" />
+          </a>
+          <button
+            class="menu-button"
+            id="menu-button"
+            type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="menu"
+          >
+            <span class="menu-button__bar"></span>
+            <span class="menu-button__bar"></span>
+            <span class="menu-button__bar"></span>
+          </button>
+          <nav id="menu" class="nav-menu">
+            <ul>
+              <li><a href="#a-propos">À propos de moi</a></li>
+              <li><a href="#pourquoi-osteopathe">Pourquoi ?</a></li>
+              <li><a href="#services">Mes Services</a></li>
+              <li><a href="#contact">Contactez-moi </a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
+    <div class="menu-overlay" id="menu-overlay"></div>
 
     <main>
-      <div class="splide" id="image-carousel">
+      <div class="splide hero" id="image-carousel">
         <div class="splide__track">
           <ul class="splide__list">
             <li class="splide__slide">
               <img
                 src="./image/picture-carousel1.png"
                 alt="picture-carousel 1"
+                width="1920"
+                height="1280"
+                fetchpriority="high"
               />
             </li>
             <li class="splide__slide">
               <img
                 src="./image/picture-carousel2.png"
                 alt="picture-carousel 2"
+                width="1920"
+                height="1280"
+                decoding="async"
               />
             </li>
             <li class="splide__slide">
               <img
                 src="./image/picture-carousel3.png"
                 alt="picture-carousel 3"
+                width="1920"
+                height="1280"
+                decoding="async"
               />
             </li>
           </ul>
         </div>
         <div class="carousel-text">
-          <h2 class="anim-title">Ostéopathe animalier</h2>
-          <p class="anim-title">
-            Je propose des séances d’ostéopathie sur les Bovins, Canins, Félins,
-            Equins et NACs
-          </p>
-          <p class="anim-title">
-            Pyrénées-Atlantiques (64) et Hautes-Pyrénées (65)
-          </p>
+          <div class="container">
+            <h2 class="anim-title">Ostéopathe animalier</h2>
+            <p class="anim-title">
+              Je propose des séances d’ostéopathie sur les Bovins, Canins, Félins,
+              Equins et NACs
+            </p>
+            <p class="anim-title hero-location">
+              Pyrénées-Atlantiques (64) et Hautes-Pyrénées (65)
+            </p>
+          </div>
         </div>
       </div>
-      <section class="definition-osteopathie">
-        <h2>Définition ostéopathie animale :</h2>
-        <div class="definition-osteopathie-container">
-          <p>
-            L’ostéopathie animale est une thérapie manuelle, douce, non
-            invasive, qui s’intéresse aux troubles fonctionnels du corps de
-            l’animal. Elle a pour but de prévenir ou traiter ce que l’on appelle
-            des dysfonctions ostéopathiques : blocages articulaires, tensions
-            musculaires, tensions fasciales, problèmes viscéraux, tensions
-            crâniennes. L’ostéopathe travaille en collaboration avec d’autres
-            professionnels de santé animale comme les vétérinaires.
-          </p>
-          <div class="image-wrapper">
-            <img
-              src="./image/picture-definition-osteopathie.png"
-              alt="image definition-osteopathie"
-            />
-          </div>
-        </div>
-      </section>
-      <a href="#" class="scroll-top">⮝</a>
-      <section id="a-propos" class="a-propos">
-        <h2>A propos de moi :</h2>
-        <div class="a-propos-container">
-          <img src="./image/picture-profil.png" alt="picture-profil" />
-          <div>
-            <p>
-              Coralie Roux – Ostéopathe Animalier <br />
-              Grande passionnée des animaux, je me suis dirigée vers des études
-              en ostéopathie animale au sein du C-NESOA (Centre National des
-              Études Spécialisées en Ostéopathie Animale) à Chatel-Guyon (63).
-              Diplômée après 5 années d’études, je me suis installée sur la
-              commune de Lestelle-Bétharram dans les Pyrénées-Atlantiques (64).
-            </p>
-            <p>
-              Officiellement inscrite au Registre National de l’Ordre des
-              Vétérinaires sous le numéro OA 1538.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section id="pourquoi-osteopathe" class="pourquoi-osteopathe">
-        <h2>Pourquoi faire appel à un ostéopathe pour ses animaux ?</h2>
-        <div id="animals-container" class="animals-container"></div>
-        <div class="osteopathie-preventive-container">
-          <h2>Qu'est-ce que l'ostéopathie préventive ?</h2>
-          <p>
-            Il est intéressant de faire examiner ses animaux au moins une fois
-            par an par un ostéopathe animalier afin de maintenir leur bien-être
-            global. Les séances permettent de trouver et de corriger les
-            déséquilibres physiques avant qu'ils ne s'aggravent. En agissant de
-            manière préventive, on assure une meilleure qualité de vie à nos
-            compagnons.
-          </p>
-        </div>
-      </section>
-      <section id="services" class="services">
-        <div class="services-container">
-          <h2>Mes services :</h2>
-          <p>
-            Je propose des séances d’ostéopathie sur tous les animaux mêlant
-            plusieurs techniques (crânienne, viscérale, structurelle,
-            musculaire, tissulaire, fasciale et TOG), ce qui me permet de
-            m’adapter aux besoins de votre animal. Chaque séance est
-            personnalisée et traite l’animal dans sa globalité, pour lui
-            redonner de la mobilité et un confort de vie.
-          </p>
-        </div>
-        <div class="tarif-container">
-          <img class="tarif" src="image/tarif.png" alt="tarif" />
-          <img
-            class="tarif-jeune"
-            src="image/tarif-jeune.png"
-            alt="tarif-jeune"
-          />
-          <img class="forfait" src="image/forfait.png" alt="forfait" />
-          <img
-            class="tarif-association"
-            src="image/tarif-association.png"
-            alt="tarif-association"
-          />
-        </div>
-        <p>
-          Les séances durent 45 min à 1h et des frais de déplacements peuvent
-          s’ajouter.
-        </p>
-      </section>
-      <section class="deplacement">
-        <h2>Frais de déplacement :</h2>
-        <p>
-          Dans les Pyrénées-Atlantiques et départements limitrophes <br />
-          Zone rouge : moins de 20km de Lestelle-Bétharram – Gratuit
-        </p>
-        <img
-          src="image/localisation-pyrenees.png"
-          alt="localisation-pyrenees"
-        />
-        <p>
-          Au-delà de la zone rouge : des frais de déplacement seront mis en
-          place
-        </p>
-        <ul>
-          <li>Au-delà de 20km : 5€</li>
-          <li>Au-delà de 30km : 10€</li>
-          <li>Au-delà de 40km : 15€</li>
-          <li>Au-delà de 50km : 20€</li>
-          <li>Au-delà de 60km : 25€</li>
-        </ul>
-        <p>
-          Déplacements possibles dans le Puy-de-Dôme <br />
-          Zone rouge : moins de 20km de Paslières – Gratuit
-        </p>
-        <img
-          src="image/localisation-auvergne.png"
-          alt="localisation-auvergne"
-        />
-      </section>
-      <section id="contact" class="contact">
-        <div class="contact-container">
-          <h2>Contactez-moi !</h2>
-          <p>
-            Contactez-moi dès aujourd’hui pour discuter des besoins de votre
-            animal et prendre un rendez-vous.
-          </p>
-          <a href="tel:+33613915672">
-            <p class="numero">06 13 91 56 72</p>
-          </a>
-          <p>
-            N’hésitez pas à consulter les réseaux sociaux (Instagram & Facebook)
-            pour accéder aux dernières actualités (déplacements, plannings,
-            formations…) et profiter de publications autour de l’ostéopathie
-            animale.
-          </p>
-          <a href="mailto:coralieroux.osteo@orange.fr">
-            <p class="email">coralieroux.osteo@orange.fr</p>
-          </a>
-        </div>
-        <div class="icons-container">
-          <a href="https://www.instagram.com/coralieroux.osteo.animaux/">
-            <img src="image/icon-instagram.svg" alt="icon-instagram" />
-          </a>
-          <a
-            href="https://www.facebook.com/p/Coralie-Roux-Ost%C3%A9opathe-Animalier-61566952821847/"
-          >
-            <img src="image/icon-facebook.svg" alt="icon-facebook" />
-          </a>
-        </div>
-      </section>
-      <section class="temoignages">
-        <h2>Quelques Témoignages</h2>
-        <p>
-          Les témoignages de mes clients sont la meilleure preuve de mon
-          engagement envers la santé et le bien-être de vos animaux de
-          compagnie.
-        </p>
 
-        <div class="swiper swiper__container">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <img src="image/avis-furet.png" alt="avis furet" />
+      <section class="definition-osteopathie section section--cream">
+        <div class="container">
+          <h2 class="section-title">Définition ostéopathie animale :</h2>
+          <div class="definition-osteopathie-container">
+            <p class="lead">
+              L’ostéopathie animale est une thérapie manuelle, douce, non
+              invasive, qui s’intéresse aux troubles fonctionnels du corps de
+              l’animal. Elle a pour but de prévenir ou traiter ce que l’on appelle
+              des dysfonctions ostéopathiques : blocages articulaires, tensions
+              musculaires, tensions fasciales, problèmes viscéraux, tensions
+              crâniennes. L’ostéopathe travaille en collaboration avec d’autres
+              professionnels de santé animale comme les vétérinaires.
+            </p>
+            <div class="image-wrapper">
+              <img
+                src="./image/picture-definition-osteopathie.png"
+                alt="image definition-osteopathie"
+                width="480"
+                height="320"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <div class="swiper-slide">
-              <img src="image/avis-chat.png" alt="avis chat" />
+          </div>
+        </div>
+      </section>
+
+      <section id="a-propos" class="a-propos section section--blush">
+        <div class="container">
+          <h2 class="section-title">A propos de moi :</h2>
+          <div class="a-propos-container">
+            <div class="a-propos-photo">
+              <img
+                src="./image/picture-profil.png"
+                alt="picture-profil"
+                width="352"
+                height="528"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <div class="swiper-slide">
-              <img src="image/avis-chien2.png" alt="avis chien" />
+            <div class="a-propos-text card">
+              <p>
+                <span class="card-heading">Coralie Roux – Ostéopathe Animalier</span> <br />
+                Grande passionnée des animaux, je me suis dirigée vers des études
+                en ostéopathie animale au sein du C-NESOA (Centre National des
+                Études Spécialisées en Ostéopathie Animale) à Chatel-Guyon (63).
+                Diplômée après 5 années d’études, je me suis installée sur la
+                commune de Lestelle-Bétharram dans les Pyrénées-Atlantiques (64).
+              </p>
+              <p class="a-propos-registre">
+                Officiellement inscrite au Registre National de l’Ordre des
+                Vétérinaires sous le numéro OA 1538.
+              </p>
             </div>
-            <div class="swiper-slide">
-              <img src="image/avis-chien.png" alt="avis chien" />
+          </div>
+        </div>
+      </section>
+
+      <section id="pourquoi-osteopathe" class="pourquoi-osteopathe section section--cream">
+        <div class="container">
+          <h2 class="section-title">Pourquoi faire appel à un ostéopathe pour ses animaux ?</h2>
+          <div id="animals-container" class="animals-container"></div>
+          <div class="osteopathie-preventive-container">
+            <h2>Qu'est-ce que l'ostéopathie préventive ?</h2>
+            <p>
+              Il est intéressant de faire examiner ses animaux au moins une fois
+              par an par un ostéopathe animalier afin de maintenir leur bien-être
+              global. Les séances permettent de trouver et de corriger les
+              déséquilibres physiques avant qu'ils ne s'aggravent. En agissant de
+              manière préventive, on assure une meilleure qualité de vie à nos
+              compagnons.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="services section section--blush">
+        <div class="container">
+          <div class="services-container">
+            <h2 class="section-title">Mes services :</h2>
+            <p>
+              Je propose des séances d’ostéopathie sur tous les animaux mêlant
+              plusieurs techniques (crânienne, viscérale, structurelle,
+              musculaire, tissulaire, fasciale et TOG), ce qui me permet de
+              m’adapter aux besoins de votre animal. Chaque séance est
+              personnalisée et traite l’animal dans sa globalité, pour lui
+              redonner de la mobilité et un confort de vie.
+            </p>
+          </div>
+          <div class="tarif-container">
+            <a href="image/tarif.png" class="tarif-card tarif-card--tarif" data-lightbox>
+              <img
+                class="tarif"
+                src="image/tarif.png"
+                alt="tarif"
+                width="1920"
+                height="3415"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <a href="image/tarif-jeune.png" class="tarif-card tarif-card--jeune" data-lightbox>
+              <img
+                class="tarif-jeune"
+                src="image/tarif-jeune.png"
+                alt="tarif-jeune"
+                width="1920"
+                height="1795"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <a href="image/forfait.png" class="tarif-card tarif-card--forfait" data-lightbox>
+              <img
+                class="forfait"
+                src="image/forfait.png"
+                alt="forfait"
+                width="1920"
+                height="3415"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <a href="image/tarif-association.png" class="tarif-card tarif-card--association" data-lightbox>
+              <img
+                class="tarif-association"
+                src="image/tarif-association.png"
+                alt="tarif-association"
+                width="1920"
+                height="1956"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </div>
+          <p class="services-note">
+            Les séances durent 45 min à 1h et des frais de déplacements peuvent
+            s’ajouter.
+          </p>
+        </div>
+      </section>
+
+      <section class="deplacement section section--cream">
+        <div class="container">
+          <h2 class="section-title">Frais de déplacement :</h2>
+          <div class="deplacement-grid">
+            <div class="deplacement-card card">
+              <p>
+                <span class="card-heading">Dans les Pyrénées-Atlantiques et départements limitrophes</span> <br />
+                Zone rouge : moins de 20km de Lestelle-Bétharram – Gratuit
+              </p>
+              <img
+                src="image/localisation-pyrenees.png"
+                alt="localisation-pyrenees"
+                width="1920"
+                height="1413"
+                loading="lazy"
+                decoding="async"
+              />
+              <p>
+                Au-delà de la zone rouge : des frais de déplacement seront mis en
+                place
+              </p>
+              <ul class="tarifs-km">
+                <li>Au-delà de 20km : 5€</li>
+                <li>Au-delà de 30km : 10€</li>
+                <li>Au-delà de 40km : 15€</li>
+                <li>Au-delà de 50km : 20€</li>
+                <li>Au-delà de 60km : 25€</li>
+              </ul>
             </div>
-            <div class="swiper-slide">
-              <img src="image/avis-cheval.png" alt="avis cheval" />
+            <div class="deplacement-card card">
+              <p>
+                <span class="card-heading">Déplacements possibles dans le Puy-de-Dôme</span> <br />
+                Zone rouge : moins de 20km de Paslières – Gratuit
+              </p>
+              <img
+                src="image/localisation-auvergne.png"
+                alt="localisation-auvergne"
+                width="1920"
+                height="1193"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <div class="swiper-slide">
-              <img src="image/avis-chat2.png" alt="avis chat" />
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact section section--blush">
+        <div class="container">
+          <div class="contact-card">
+            <div class="contact-container">
+              <h2 class="section-title">Contactez-moi !</h2>
+              <p>
+                Contactez-moi dès aujourd’hui pour discuter des besoins de votre
+                animal et prendre un rendez-vous.
+              </p>
+              <a href="tel:+33613915672" class="btn btn--primary">
+                <p class="numero">06 13 91 56 72</p>
+              </a>
+              <p>
+                N’hésitez pas à consulter les réseaux sociaux (Instagram & Facebook)
+                pour accéder aux dernières actualités (déplacements, plannings,
+                formations…) et profiter de publications autour de l’ostéopathie
+                animale.
+              </p>
+              <a href="mailto:coralieroux.osteo@orange.fr" class="btn btn--outline">
+                <p class="email">coralieroux.osteo@orange.fr</p>
+              </a>
             </div>
-            <div class="swiper-slide">
-              <img src="image/avis-chien-chat.png" alt="avis chien chat" />
+            <div class="icons-container">
+              <a href="https://www.instagram.com/coralieroux.osteo.animaux/" class="social-link">
+                <img src="image/icon-instagram.svg" alt="icon-instagram" width="60" height="60" />
+              </a>
+              <a
+                href="https://www.facebook.com/p/Coralie-Roux-Ost%C3%A9opathe-Animalier-61566952821847/"
+                class="social-link"
+              >
+                <img src="image/icon-facebook.svg" alt="icon-facebook" width="30" height="60" />
+              </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="temoignages section section--cream">
+        <div class="container">
+          <h2 class="section-title">Quelques Témoignages</h2>
+          <p class="section-intro">
+            Les témoignages de mes clients sont la meilleure preuve de mon
+            engagement envers la santé et le bien-être de vos animaux de
+            compagnie.
+          </p>
+
+          <div class="swiper swiper__container">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <a href="image/avis-furet.png" class="avis-card" data-lightbox>
+                  <img src="image/avis-furet.png" alt="avis furet" width="1920" height="3374" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="image/avis-chat.png" class="avis-card" data-lightbox>
+                  <img src="image/avis-chat.png" alt="avis chat" width="1082" height="1920" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="image/avis-chien2.png" class="avis-card" data-lightbox>
+                  <img src="image/avis-chien2.png" alt="avis chien" width="1102" height="1920" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="image/avis-chien.png" class="avis-card" data-lightbox>
+                  <img src="image/avis-chien.png" alt="avis chien" width="1920" height="3337" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="image/avis-cheval.png" class="avis-card" data-lightbox>
+                  <img src="image/avis-cheval.png" alt="avis cheval" width="1920" height="3366" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="image/avis-chat2.png" class="avis-card" data-lightbox>
+                  <img src="image/avis-chat2.png" alt="avis chat" width="1095" height="1920" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="image/avis-chien-chat.png" class="avis-card" data-lightbox>
+                  <img src="image/avis-chien-chat.png" alt="avis chien chat" width="1179" height="2102" loading="lazy" decoding="async" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-controls">
+            <button class="swiper-button-prev" type="button"></button>
+            <div class="swiper-pagination"></div>
+            <button class="swiper-button-next" type="button"></button>
           </div>
         </div>
       </section>
     </main>
-    <footer>
-      <a href="mailto:coralieroux.osteo@orange.fr">
-        <h4>coralieroux.osteo@orange.fr</h4>
-      </a>
-      <a href="tel:+33613915672">
-        <h4>Téléphone : 06 13 91 56 72</h4>
-      </a>
-      <div class="signatures-container">
-        <div class="signatures-designer">
-          <p>Site réalisé par :</p>
-          <a href="https://alexischesneau.github.io/Portfolio/">
-            <img
-              src="image/signature-designer.png"
-              alt="signature-photographe"
-            />
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-contact">
+          <a href="mailto:coralieroux.osteo@orange.fr">
+            <h4>coralieroux.osteo@orange.fr</h4>
+          </a>
+          <a href="tel:+33613915672">
+            <h4>Téléphone : 06 13 91 56 72</h4>
           </a>
         </div>
-        <div class="signatures-photographe">
-          <p>Photos réalisées par :</p>
-          <a href="https://www.equestrier.com/">
-            <img
-              src="image/signature-photographe.png"
-              alt="signature-photographe"
-            />
-          </a>
+        <div class="signatures-container">
+          <div class="signatures-designer">
+            <p>Site réalisé par :</p>
+            <a href="https://www.linkedin.com/in/alexis-chesneau-0951b4243/">
+              <img
+                src="image/signature-designer.png"
+                alt="signature-photographe"
+                width="1186"
+                height="402"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </div>
+          <div class="signatures-photographe">
+            <p>Photos réalisées par :</p>
+            <a href="https://www.equestrier.com/">
+              <img
+                src="image/signature-photographe.png"
+                alt="signature-photographe"
+                width="300"
+                height="78"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
     <p class="copyright">coralie-roux.fr © copyright 2024</p>
+    <a href="#" class="scroll-top" aria-label="Remonter en haut de la page">⮝</a>
   </body>
 </html>

@@ -1,27 +1,30 @@
-const swiper = new Swiper('.swiper', {
-  effect: 'coverflow',
+// Carrousel des témoignages (7 avis)
+const swiper = new Swiper(".temoignages .swiper", {
+  slidesPerView: 1.25,
+  spaceBetween: 16,
   centeredSlides: true,
-  slidesPerView: 'auto',
-  loop: false,
-  loopAdditionalSlides: 1,
-  initialSlide: 3,
-  coverflowEffect: {
-    rotate: 0,
-    stretch: 0,
-    depth: 100,
-    modifier: 3,
-    slideShadows: true,
+  grabCursor: true,
+  watchOverflow: true,
+  keyboard: { enabled: true, onlyInViewport: true },
+  navigation: {
+    prevEl: ".temoignages .swiper-button-prev",
+    nextEl: ".temoignages .swiper-button-next",
   },
-  simulateTouch: window.innerWidth < 1280,
-  allowTouchMove: window.innerWidth < 1280,
-});
-
-window.addEventListener('resize', () => {
-  swiper.params.simulateTouch = window.innerWidth < 1280;
-  swiper.params.allowTouchMove = window.innerWidth < 1280;
-  swiper.update();
-});
-
-swiper.slides.forEach((slide, index) => {
-  slide.addEventListener('click', () => swiper.slideTo(index));
+  pagination: {
+    el: ".temoignages .swiper-pagination",
+    clickable: true,
+  },
+  a11y: {
+    prevSlideMessage: "Témoignage précédent",
+    nextSlideMessage: "Témoignage suivant",
+    firstSlideMessage: "Premier témoignage",
+    lastSlideMessage: "Dernier témoignage",
+    paginationBulletMessage: "Aller au témoignage {{index}}",
+    slideLabelMessage: "{{index}} / {{slidesLength}}",
+  },
+  breakpoints: {
+    600: { slidesPerView: 2.2, spaceBetween: 20, centeredSlides: false },
+    900: { slidesPerView: 3, spaceBetween: 24, centeredSlides: false },
+    1200: { slidesPerView: 3, spaceBetween: 32, centeredSlides: false },
+  },
 });

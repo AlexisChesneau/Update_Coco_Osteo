@@ -1,9 +1,27 @@
+// Carrousel d'accueil (3 images) : fondu, flèches et points de navigation
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
 new Splide("#image-carousel", {
-  type: "loop",
-  heightRatio: 0.5,
-  pagination: true,
-  autoplay: true,
+  type: "fade",
+  rewind: true,
+  speed: 1000,
+  autoplay: !prefersReducedMotion,
   interval: 4000,
-  arrows: false,
+  pauseOnHover: true,
+  pauseOnFocus: true,
+  arrows: true,
+  pagination: true,
   easing: "ease-in-out",
+  i18n: {
+    prev: "Image précédente",
+    next: "Image suivante",
+    first: "Aller à la première image",
+    last: "Aller à la dernière image",
+    slideX: "Aller à l’image %s",
+    pageX: "Aller à l’image %s",
+    play: "Lancer le défilement",
+    pause: "Mettre en pause le défilement",
+  },
 }).mount();

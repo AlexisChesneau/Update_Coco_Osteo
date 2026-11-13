@@ -1,3 +1,4 @@
+// Cartes « Pourquoi faire appel à un ostéopathe ? » générées depuis data.json
 fetch('./data/data.json')
   .then(res => res.json())
   .then(data => {
@@ -15,9 +16,10 @@ fetch('./data/data.json')
       contentDiv.appendChild(h3);
 
       const ul = document.createElement('ul');
-      animal.liste.forEach(item => {
+      animal.liste.forEach((item, index) => {
         const li = document.createElement('li');
         li.textContent = item;
+        li.style.setProperty('--i', index);
         ul.appendChild(li);
       });
       contentDiv.appendChild(ul);
@@ -27,9 +29,20 @@ fetch('./data/data.json')
       const img = document.createElement('img');
       img.src = animal.img;
       img.alt = animal.h3;
+      img.decoding = 'async';
+      // photo plus large que haute : la carte lui laisse plus de place
+      const setOrientation = () => {
+        div.classList.toggle('animal--landscape', img.naturalWidth > img.naturalHeight);
+      };
+      if (img.complete && img.naturalWidth) {
+        setOrientation();
+      } else {
+        img.addEventListener('load', setOrientation);
+      }
       div.appendChild(img);
 
       container.appendChild(div);
+      if (window.revealOnScroll) window.revealOnScroll(div);
     });
   })
   .catch(err => console.error('Erreur de chargement JSON :', err));
