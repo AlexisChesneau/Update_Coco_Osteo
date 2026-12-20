@@ -17,7 +17,9 @@
       "Apport de confort lors du vieillissement",
       "Suivi de gestation, après une mise-bas, problème de fertilité, chaleurs inconfortables ou déréglées"
     ],
-    "img": "image/picture-chien.png"
+    "img": "image/picture-chien.webp",
+    "width": 352,
+    "height": 528
   },
   {
     "id": 2,
@@ -36,7 +38,9 @@
       "Apport de confort lors du vieillissement",
       "Suivi de gestation, après une mise-bas, problème de fertilité, chaleurs inconfortables ou déréglées "
     ],
-    "img": "image/picture-chat.png"
+    "img": "image/picture-chat.webp",
+    "width": 480,
+    "height": 320
   },
   {
     "id": 3,
@@ -56,7 +60,9 @@
       "Apport de confort lors du vieillissement",
       "Suivi de gestation, après le poulinage, problème de fertilité, chaleurs inconfortables ou déréglées"
     ],
-    "img": "image/picture-cheval.png"
+    "img": "image/picture-cheval.webp",
+    "width": 352,
+    "height": 528
   },
   {
     "id": 4,
@@ -73,7 +79,9 @@
       "Troubles de la reproduction : chaleurs, difficultés à être gestante, vêlage compliqué, avant/pendant/après la gestation, monte compliquée pour le taureau…",
       "Pour les veaux : difficultés à tenir sur ses pattes, à se lever, à téter, défauts d’aplombs, boiteries… "
     ],
-    "img": "image/picture-ruminant.png"
+    "img": "image/picture-ruminant.webp",
+    "width": 480,
+    "height": 320
   },
   {
     "id": 5,
@@ -92,6 +100,8 @@
       "Apport de confort lors du vieillissement",
       "Suivi de gestation, après une mise-bas, problème de fertilité, chaleurs inconfortables ou déréglées"
     ],
-    "img": "image/picture-lapin.png"
+    "img": "image/picture-lapin.webp",
+    "width": 352,
+    "height": 528
   }
 ]
