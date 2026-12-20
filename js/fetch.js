@@ -7,6 +7,8 @@ fetch('./data/data.json')
     data.forEach(animal => {
       const div = document.createElement('div');
       div.classList.add('animal');
+      // photo plus large que haute : la carte lui laisse plus de place
+      div.classList.toggle('animal--landscape', animal.width > animal.height);
 
       const contentDiv = document.createElement('div');
       contentDiv.classList.add('animal-content');
@@ -29,16 +31,10 @@ fetch('./data/data.json')
       const img = document.createElement('img');
       img.src = animal.img;
       img.alt = animal.h3;
+      img.width = animal.width;
+      img.height = animal.height;
+      img.loading = 'lazy';
       img.decoding = 'async';
-      // photo plus large que haute : la carte lui laisse plus de place
-      const setOrientation = () => {
-        div.classList.toggle('animal--landscape', img.naturalWidth > img.naturalHeight);
-      };
-      if (img.complete && img.naturalWidth) {
-        setOrientation();
-      } else {
-        img.addEventListener('load', setOrientation);
-      }
       div.appendChild(img);
 
       container.appendChild(div);
